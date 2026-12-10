@@ -1,0 +1,13 @@
+@startuml
+actor "Студент" as S
+participant "Форма" as F
+participant "Проверка" as P
+S -> F : Ввести балл b
+F -> P : Передать b
+alt b >= 60
+    P --> F : зачёт
+else b < 60
+    P --> F : незачёт
+end
+F --> S : Показать результат
+@enduml
